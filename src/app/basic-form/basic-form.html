@@ -1,0 +1,70 @@
+<form (submit)="onSubmit($event)" novalidate>
+
+    <div class="field">
+        <label>Prénom
+            <input [formField]="registerForm.prenom" />
+        </label>
+        @if (registerForm.prenom().touched() && registerForm.prenom().invalid()) {
+        <ul class="errors">
+            @for (error of registerForm.prenom().errors(); track error) {
+            <li>{{ error.message }}</li>
+            }
+        </ul>
+        }
+    </div>
+
+    <div class="field">
+        <label>Nom
+            <input [formField]="registerForm.nom" />
+        </label>
+        @if (registerForm.nom().touched() && registerForm.nom().invalid()) {
+        <ul class="errors">
+            @for (error of registerForm.nom().errors(); track error) {
+            <li>{{ error.message }}</li>
+            }
+        </ul>
+        }
+    </div>
+
+    <div class="field">
+        <label>Age
+            <input type="number" [formField]="registerForm.age" />
+        </label>
+        @if (registerForm.age().touched() && registerForm.age().invalid()) {
+        <ul class="errors">
+            @for (error of registerForm.age().errors(); track error) {
+            <li>{{ error.message }}</li>
+            }
+        </ul>
+        }
+    </div>
+
+    <div class="field">
+        <label>Email
+            <input type="email" [formField]="registerForm.email" />
+        </label>
+        @if (registerForm.email().touched() && registerForm.email().invalid()) {
+        <ul class="errors">
+            @for (error of registerForm.email().errors(); track error) {
+            <li>{{ error.message }}</li>
+            }
+        </ul>
+        }
+    </div>
+
+    <div class="field">
+        <label>Mot de passe
+            <input type="password" [formField]="registerForm.password" />
+        </label>
+        @if (registerForm.password().touched() && registerForm.password().invalid()) {
+        <ul class="errors">
+            @for (error of registerForm.password().errors(); track error) {
+            <li>{{ error.message }}</li>
+            }
+        </ul>
+        }
+    </div>
+
+    <button type="submit" [disabled]="registerForm().invalid()">S'inscrire</button>
+
+</form>
